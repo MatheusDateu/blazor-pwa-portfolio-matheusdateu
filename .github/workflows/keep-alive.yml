@@ -1,0 +1,25 @@
+name: Portfolio Keep Alive
+
+on:
+  schedule:
+    # 3 vezes por dia (UTC)
+    - cron: '0 0,8,16 * * *'
+
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Portfolio
+        run: |
+          echo "Acessando portfolio..."
+          curl -L -s -o /dev/null -w "Status: %{http_code}\n" \
+          https://portfolio.delmondescodelabs.dpdns.org/
+
+      - name: Ping Home Page and Assets
+        run: |
+          curl -L -s -o /dev/null https://portfolio.delmondescodelabs.dpdns.org/
+          sleep 15
+          curl -L -s -o /dev/null https://portfolio.delmondescodelabs.dpdns.org/
